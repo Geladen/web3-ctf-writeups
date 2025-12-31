@@ -24,16 +24,14 @@ for i in range(8):
     slots.append(slot.hex())
     print(slot.hex())
 
+MAX = 4
 alphabet = string.ascii_letters + string.digits + '{}_!@#$%&*();:.,?'
-MAX = 4 
-
 combs = [''.join(p) for p in itertools.product(alphabet, repeat=MAX)]
 
 flag = ''
 
 for i in range(len(slots)):
     for c in combs:
-
         c_bytes = c.encode('utf-8')
         c_bytes32 = c_bytes.ljust(32, b'\0')
         hash = Web3.keccak(c_bytes32+owner_bytes).hex()
